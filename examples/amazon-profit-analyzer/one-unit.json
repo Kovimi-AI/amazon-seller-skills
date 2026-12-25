@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "task": "analyze",
+  "currency": "USD",
+  "item": {
+    "price": "30",
+    "referral_rate": "0.15",
+    "product": "10",
+    "freight": "1.50",
+    "fulfillment": "4",
+    "other": "1",
+    "ad_mode": "fixed",
+    "ad_value": "3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "task": "price",
+  "currency": "USD",
+  "item": {
+    "fixed_total": "18",
+    "product": "10",
+    "referral_rate": "0.15",
+    "ad_mode": "included"
+  }
+}
