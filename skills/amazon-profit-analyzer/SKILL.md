@@ -1,12 +1,12 @@
 ---
 name: amazon-profit-analyzer
-description: >-
-  Calculate Amazon FBA and FBM profit per unit, ROI, profit margin and break-even selling prices. Use for target pricing, comparing promotion scenarios, or reviewing seller-provided CSV and Excel SKU cost tables. Use supplied fees only.
+description: "Amazon FBA and FBM profit calculator for sellers. Calculate profit per unit, profit margins, ROI and break-even prices. Analyze product costs, seller fees, shipping, advertising expenses and SKU profitability. Use for target pricing, comparing promotion scenarios and reviewing CSV or Excel files. Use seller-provided fees only. Free and open source by Kovimi AI."
 license: MIT
 metadata:
   compatibility: Python 3.10+ for local calculations. XLSX import and export require openpyxl. No Kovimi account or API key required.
   author: "Kovimi AI"
   website: "https://www.kovimi.com"
+  homepage: "https://www.kovimi.com/tools/amazon-profit-analyzer"
   version: "1.0.0"
 ---
 

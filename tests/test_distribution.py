@@ -4,6 +4,8 @@ import re
 import tempfile
 import unittest
 
+import yaml
+
 from package_skill import NAME, ROOT, FILES, run
 
 SKILL = ROOT / "skills" / NAME
@@ -11,6 +13,24 @@ EXAMPLES = ROOT / "examples" / NAME
 
 
 class Distribution(unittest.TestCase):
+    def test_marketplace_frontmatter(self):
+        text = (SKILL / "SKILL.md").read_text("utf-8")
+        header = text.split("---", 2)[1]
+        fields = yaml.safe_load(header)
+        self.assertEqual(fields["name"], SKILL.name)
+        # Some directories read only the physical description line.
+        lines = [line for line in header.splitlines() if line.startswith("description:")]
+        self.assertEqual(len(lines), 1)
+        match = re.fullmatch(r'description: "([^"]+)"', lines[0])
+        self.assertIsNotNone(match, "Use one double-quoted line for marketplace parsers")
+        description = fields["description"]
+        self.assertEqual(match.group(1), description)
+        self.assertEqual(fields["metadata"]["homepage"],
+                         "https://www.kovimi.com/tools/amazon-profit-analyzer")
+        self.assertLessEqual(len(description), 1024)
+        for term in ("FBA", "FBM", "ROI", "break-even", "target pricing", "CSV", "Excel"):
+            self.assertIn(term, description)
+
     def test_local_references(self):
         for file in [ROOT / "README.md", EXAMPLES / "README.md", SKILL / "README.md",
                      SKILL / "SKILL.md", *(SKILL / "references").glob("*.md")]:
